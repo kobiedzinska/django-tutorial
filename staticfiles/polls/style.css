@@ -1,7 +1,4 @@
-li a {
-    color: green;
-}
-
-body {
-    background: white url("images/background.gif") no-repeat right bottom;
-}
+body { font-family: sans-serif; max-width: 700px; margin: 2rem auto; background: #f4f6f8; }
+h1 { color: #2a6f97; }
+li a { color: #1b4965; text-decoration: none; }
+li a:hover { text-decoration: underline; }
