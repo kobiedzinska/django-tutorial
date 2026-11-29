@@ -54,3 +54,13 @@ def vote(request, question_id):
         # with POST data. This prevents data from being posted twice if a
         # user hits the Back button.
         return HttpResponseRedirect(reverse('polls:results', args=(question.id,)))
+from django.http import JsonResponse
+from django.db import connection
+
+def health(request):
+    try:
+        connection.ensure_connection()
+        count = Question.objects.count()
+        return JsonResponse({"status": "ok", "database": "connected", "questions": count})
+    except Exception as e:
+        return JsonResponse({"status": "error", "detail": str(e)}, status=500)

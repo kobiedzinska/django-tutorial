@@ -1,4 +1,10 @@
-body { font-family: sans-serif; max-width: 700px; margin: 2rem auto; background: #f4f6f8; }
+body {
+  font-family: sans-serif;
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  background: #f4f6f8;
+}
 h1 { color: #2a6f97; }
-li a { color: #1b4965; text-decoration: none; }
-li a:hover { text-decoration: underline; }
+a { color: #1b4965; }
+li { margin: 0.4rem 0; }
