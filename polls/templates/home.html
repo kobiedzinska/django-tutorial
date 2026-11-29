@@ -1,20 +1,47 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Wuda Project</title>
+    <link rel="stylesheet" href="{% static 'polls/style.css' %}">
 </head>
 
 <body>
-
     <div class="container">
-        <h1>Welcome to Wuda Project!</h1>
-        <p>DZIAŁA</p>
-        <button>jUPI</button>
+        <h1>Welcome to Wuda Project! </h1>
+        <p class="subtitle">✨DZIAŁA✨</p>
+
+        <button id="health-btn">Sprawdź bazę</button>
+        <p id="health-result"></p>
+
+        <h2>Ankiety</h2>
+        {% if latest_question_list %}
+            <ul class="polls">
+            {% for question in latest_question_list %}
+                <li><a href="{% url 'polls:detail' question.id %}">{{ question.question_text }}</a></li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty">Brak ankiet. Dodaj pierwszą w panelu /admin/ 🧁</p>
+        {% endif %}
     </div>
 
+    <script>
+        document.getElementById('health-btn').addEventListener('click', async () => {
+            const out = document.getElementById('health-result');
+            out.textContent = 'Sprawdzam...';
+            try {
+                const r = await fetch('/health/');
+                const data = await r.json();
+                out.textContent = data.status === 'ok'
+                    ? '✅ Baza połączona, ankiet: ' + data.questions
+                    : '❌ Błąd bazy';
+            } catch (e) {
+                out.textContent = '❌ Brak odpowiedzi';
+            }
+        });
+    </script>
 </body>
 </html>

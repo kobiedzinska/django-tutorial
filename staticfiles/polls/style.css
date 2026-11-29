@@ -1,10 +1,58 @@
 body {
-  font-family: sans-serif;
-  max-width: 700px;
-  margin: 2rem auto;
-  padding: 0 1rem;
-  background: #f4f6f8;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Comic Sans MS", "Trebuchet MS", sans-serif;
+  background: linear-gradient(135deg, #ffd1dc, #e0bbff, #b5ead7, #fff1a8);
+  background-size: 300% 300%;
+  animation: candy 12s ease infinite;
 }
-h1 { color: #2a6f97; }
-a { color: #1b4965; }
-li { margin: 0.4rem 0; }
+
+@keyframes candy {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.85);
+  border: 4px dashed #ff9ecb;
+  border-radius: 30px;
+  padding: 2rem 3rem;
+  max-width: 520px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(255, 105, 180, 0.35);
+}
+
+h1 { color: #ff5fa2; margin-top: 0; }
+h2 { color: #8e6bd8; }
+.subtitle { font-size: 1.4rem; color: #3bb88f; font-weight: bold; }
+
+button {
+  background: linear-gradient(180deg, #ff9ecb, #ff5fa2);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.8rem 1.8rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #d63c80;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+button:hover  { transform: translateY(-2px); }
+button:active { transform: translateY(4px); box-shadow: 0 2px 0 #d63c80; }
+
+#health-result { min-height: 1.5rem; color: #6b4fbf; font-weight: bold; }
+
+ul.polls { list-style: none; padding: 0; }
+ul.polls li {
+  background: #fff1f7;
+  border-radius: 16px;
+  margin: 0.5rem 0;
+  padding: 0.6rem 1rem;
+}
+ul.polls a { color: #8e6bd8; text-decoration: none; font-weight: bold; }
+ul.polls a:hover { color: #ff5fa2; }
+.empty { color: #8e6bd8; }
