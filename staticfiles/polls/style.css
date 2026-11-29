@@ -1,7 +1,10 @@
-li a {
-    color: green;
-}
-
 body {
-    background: white url("images/background.gif") no-repeat right bottom;
+  font-family: sans-serif;
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  background: #f4f6f8;
 }
+h1 { color: #2a6f97; }
+a { color: #1b4965; }
+li { margin: 0.4rem 0; }
