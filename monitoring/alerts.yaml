@@ -1,0 +1,35 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: wuda-alerts
+  namespace: monitoring
+  labels:
+    release: kps
+spec:
+  groups:
+    - name: wuda
+      rules:
+        - alert: WysokiOdsetekBledow5xx
+          expr: |
+            sum(rate(traefik_service_requests_total{code=~"5.."}[2m]))
+              / sum(rate(traefik_service_requests_total[2m])) > 0.05
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Więcej niż 5% odpowiedzi 5xx przez 2 minuty"
+
+        - alert: BazaPostgresNiedostepna
+          expr: pg_up == 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "postgres_exporter nie widzi bazy wudadb"
+
+        - alert: CzestyRestartPoda
+          expr: increase(kube_pod_container_status_restarts_total{namespace="default"}[10m]) > 3
+          labels:
+            severity: warning
+          annotations:
+            summary: "Pod w namespace default restartuje się często"

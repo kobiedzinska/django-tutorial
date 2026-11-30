@@ -19,13 +19,12 @@ alertmanager:
         memory: 128Mi
 
 grafana:
-  adminPassword: "ZMIEN_NA_WLASNE"   # lepiej przenieść do Secreta
   resources:
     requests:
       cpu: 50m
-      memory: 128Mi
-    limits:
       memory: 256Mi
+    limits:
+      memory: 768Mi
 
 kube-state-metrics:
   resources:
