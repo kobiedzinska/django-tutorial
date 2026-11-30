@@ -13,6 +13,7 @@ from opentelemetry.exporter.otlp.proto.grpc.metric_exporter import (
     OTLPMetricExporter,
 )
 
+orders_counter = None
 
 def setup_telemetry():
     endpoint = os.getenv(

@@ -4,8 +4,12 @@ from django.urls import reverse
 from django.utils import timezone
 from django.views import generic
 
+from mysite import telemetry
+
 from .models import Choice, Question
 
+def demo_error(request):
+    raise RuntimeError("Error: intentional HTTP 500")
 
 class IndexView(generic.ListView):
     template_name = 'polls/index.html'
@@ -50,6 +54,8 @@ def vote(request, question_id):
     else:
         selected_choice.votes += 1
         selected_choice.save()
+        if telemetry.orders_counter is not None:
+            telemetry.orders_counter.add(1)
         # Always return an HttpResponseRedirect after successfully dealing
         # with POST data. This prevents data from being posted twice if a
         # user hits the Back button.
