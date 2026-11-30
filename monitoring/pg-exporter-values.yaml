@@ -1,0 +1,16 @@
+config:
+  datasourceSecret:
+    name: pg-exporter-secret
+    key: datasource
+
+serviceMonitor:
+  enabled: true
+  labels:
+    release: kps     # musi być zgodne z nazwą release kube-prometheus-stack
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 32Mi
+  limits:
+    memory: 96Mi
