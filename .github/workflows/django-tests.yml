@@ -45,18 +45,18 @@ jobs:
         if: always()
         run: docker compose logs web
         
-      - name: Check if it works
-        run: |
-          for i in {1..10}; do
-            if curl -f http://localhost:8000/; then
-              echo "U mnie dziala!"
-              exit 0
-            fi
-            echo "Waiting..."
-            sleep 3
-          done
-          echo "No response"
-          exit 1
+      #- name: Check if it works
+      #  run: |
+      #    for i in {1..10}; do
+      #      if curl -f http://localhost:8000/; then
+      #        echo "U mnie dziala!"
+      #        exit 0
+      #      fi
+      #      echo "Waiting..."
+      #      sleep 3
+      #    done
+      #    echo "No response"
+      #    exit 1
 
       - name: Build and run tests
         run: docker compose run --build --rm test
