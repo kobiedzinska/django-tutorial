@@ -6,7 +6,7 @@ from opentelemetry.sdk.trace.export import BatchSpanProcessor
 from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import (
     OTLPSpanExporter,
 )
-from opentelemetry.instrumentation.django import DjangoInstrumentor
+#from opentelemetry.instrumentation.django import DjangoInstrumentor
 from opentelemetry.sdk.metrics import MeterProvider
 from opentelemetry.sdk.metrics.export import PeriodicExportingMetricReader
 from opentelemetry.exporter.otlp.proto.grpc.metric_exporter import (
@@ -35,7 +35,7 @@ def setup_telemetry():
     )
 
     trace.set_tracer_provider(tracer_provider)
-    DjangoInstrumentor().instrument()
+    #DjangoInstrumentor().instrument()
     # METRICS
     metric_reader = PeriodicExportingMetricReader(
         OTLPMetricExporter(
