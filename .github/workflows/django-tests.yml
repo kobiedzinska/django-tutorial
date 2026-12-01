@@ -38,6 +38,9 @@ jobs:
       - name: Build and start app
         run: docker compose up --build -d db web
 
+      - name: Apply migrations
+        run: docker compose exec -T web python manage.py migrate --noinput
+        
       - name: Check if it works
         run: |
           for i in {1..10}; do
@@ -90,3 +93,7 @@ jobs:
           tags: |
             ${{ steps.image.outputs.name }}:latest
             ${{ steps.image.outputs.name }}:${{ github.sha }}
+
+      - name: Show container logs
+        if: always()
+        run: docker compose logs web
