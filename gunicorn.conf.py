@@ -1,4 +1,4 @@
-def post_fork(server, worker):
+def post_worker_init(worker):
     from mysite.telemetry import setup_telemetry
 
     setup_telemetry()
